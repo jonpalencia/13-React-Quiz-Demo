@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import QUESTIONS from '../utils/questions';
 import quizCompleteImg from '../assets/quiz-complete.png';
+import Answers from './Answers';
 import QuestionTimer from './QuestionTimer';
-import Questions from './Questions';
 
 export default function Quiz({}) {
   const [userAnswers, setUserAnswers] = useState([]);
@@ -12,8 +12,14 @@ export default function Quiz({}) {
   const handleSelectAnswer = function (e, i) {
     const correctAnswer = QUESTIONS[activeQuestionIndex].answers[0];
     const selectedAnswer = e.target.textContent;
-    setUserAnswers(ans => {
-      return [...ans, selectedAnswer];
+    setUserAnswers(prevAnswer => {
+      return [...prevAnswer, selectedAnswer];
+    });
+  };
+
+  const handleTimeExpired = function () {
+    setUserAnswers(prevAnswer => {
+      return [...prevAnswer, null];
     });
   };
 
@@ -33,22 +39,15 @@ export default function Quiz({}) {
     <div id="quiz">
       <div id="question">
         <h2>{QUESTIONS[activeQuestionIndex].text}</h2>
-        <Questions
+        <Answers
           shuffledAnswers={shuffledAnswers}
           handleSelectAnswer={handleSelectAnswer}
         />
-        {/* <ul id="answers">
-          {shuffledAnswers.map((answer, i) => {
-            return (
-              <li key={i} className="answer">
-                <button onClick={e => handleSelectAnswer(e, i)}>
-                  {answer}
-                </button>
-              </li>
-            );
-          })}
-        </ul> */}
-        <QuestionTimer reset={activeQuestionIndex} />
+        <QuestionTimer
+          key={activeQuestionIndex}
+          handleTimeExpired={handleTimeExpired}
+          reset={activeQuestionIndex}
+        />
       </div>
     </div>
   );

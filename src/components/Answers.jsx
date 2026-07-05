@@ -1,4 +1,6 @@
-export default function Questions({ shuffledAnswers, handleSelectAnswer }) {
+import { useImperativeHandle, useRef } from 'react';
+
+export default function Answers({ shuffledAnswers, handleSelectAnswer }) {
   return (
     <>
       <ul id="answers">

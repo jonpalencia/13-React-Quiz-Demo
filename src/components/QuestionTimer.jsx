@@ -1,19 +1,25 @@
 import { useEffect, useState } from 'react';
 import { TIMER } from '../config/config';
 
-export default function QuestionTimer({ reset }) {
+export default function QuestionTimer({ reset, handleTimeExpired }) {
   const [remainingTime, setRemainingTime] = useState(TIMER);
-
+  // Timeout if no answer has been selected.
   useEffect(() => {
-    console.log('timer set');
+    const timeout = setTimeout(handleTimeExpired, TIMER);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [reset]);
+
+  // Timer INTERVAL for the Progress Bar.
+  useEffect(() => {
     const interval = setInterval(() => {
       setRemainingTime(prevTime => prevTime - 10);
     }, 10);
 
     return () => {
       clearInterval(interval);
-      setRemainingTime(TIMER);
-      console.log('cleanup-render');
+      setRemainingTime(prevTime => TIMER);
     };
   }, [reset]);
 
