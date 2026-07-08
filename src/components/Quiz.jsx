@@ -9,9 +9,10 @@ export default function Quiz({}) {
   const activeQuestionIndex = userAnswers.length;
   const isQuizCompleted = activeQuestionIndex === QUESTIONS.length;
 
-  const handleSelectAnswer = function (e, i) {
+  const handleSelectAnswer = function (i) {
     const correctAnswer = QUESTIONS[activeQuestionIndex].answers[0];
-    const selectedAnswer = e.target.textContent;
+    const selectedAnswer = QUESTIONS[activeQuestionIndex].answers[i];
+
     setUserAnswers(prevAnswer => {
       return [...prevAnswer, selectedAnswer];
     });
@@ -32,16 +33,14 @@ export default function Quiz({}) {
     );
   }
 
-  const shuffledAnswers = [...QUESTIONS[activeQuestionIndex].answers];
-  shuffledAnswers.sort(() => Math.random() - 0.5);
-
   return (
     <div id="quiz">
       <div id="question">
         <h2>{QUESTIONS[activeQuestionIndex].text}</h2>
         <Answers
-          shuffledAnswers={shuffledAnswers}
-          handleSelectAnswer={handleSelectAnswer}
+          // shuffledAnswers={shuffledAnswers}
+          onSelectAnswer={handleSelectAnswer}
+          activeQuestionIndex={activeQuestionIndex}
         />
         <QuestionTimer
           key={activeQuestionIndex}

@@ -1,1 +1,1 @@
-export const TIMER = 5000;
+export const TIMER = 10000;
