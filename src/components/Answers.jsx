@@ -1,4 +1,4 @@
-import { act, useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import QUESTIONS from '../utils/questions';
 
 export default function Answers(props) {

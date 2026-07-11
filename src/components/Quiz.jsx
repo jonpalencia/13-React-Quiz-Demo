@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import QUESTIONS from '../utils/questions';
-import quizCompleteImg from '../assets/quiz-complete.png';
 import Answers from './Answers';
 import QuestionTimer from './QuestionTimer';
 import Summary from './Summary';
