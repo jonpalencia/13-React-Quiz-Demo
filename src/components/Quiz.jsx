@@ -3,6 +3,7 @@ import QUESTIONS from '../utils/questions';
 import quizCompleteImg from '../assets/quiz-complete.png';
 import Answers from './Answers';
 import QuestionTimer from './QuestionTimer';
+import Summary from './Summary';
 
 export default function Quiz({}) {
   const [userAnswers, setUserAnswers] = useState([]);
@@ -21,16 +22,9 @@ export default function Quiz({}) {
     });
   };
 
-  if (isQuizCompleted) {
-    return (
-      <div id="summary">
-        <img src={quizCompleteImg} alt="Quiz Trophy" />
-        <h2>Quiz Completed</h2>
-      </div>
-    );
-  }
-
-  return (
+  return isQuizCompleted ? (
+    <Summary userAnswers={userAnswers} />
+  ) : (
     <div id="quiz">
       <div id="question">
         <h2>{QUESTIONS[activeQuestionIndex].text}</h2>
