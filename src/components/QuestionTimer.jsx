@@ -14,8 +14,8 @@ export default function QuestionTimer({ reset, handleTimeExpired }) {
   // Timer INTERVAL for the Progress Bar.
   useEffect(() => {
     const interval = setInterval(() => {
-      setRemainingTime(prevTime => prevTime - 1000);
-    }, 1000);
+      setRemainingTime(prevTime => prevTime - 10);
+    }, 10);
 
     return () => {
       clearInterval(interval);
