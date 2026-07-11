@@ -1,48 +1,49 @@
-import { useEffect, useState } from 'react';
+import { act, useEffect, useRef, useState } from 'react';
 import QUESTIONS from '../utils/questions';
 
-export default function Answers({ onSelectAnswer, activeQuestionIndex }) {
-  const [answerState, setAnswerState] = useState('');
-  const shuffledAnswers = [...QUESTIONS[activeQuestionIndex].answers];
-  shuffledAnswers.sort(() => Math.random() - 0.5);
+export default function Answers(props) {
+  const { onSelectAnswer, activeQuestionIndex } = props;
 
-  //:TODO: Need to Complete this feature
-  const handleSelect = function (index, answer) {
-    const correctAnswer = QUESTIONS[activeQuestionIndex].answers[0];
-    const isSelected = QUESTIONS[activeQuestionIndex].answers[index];
-    const userAnswer = answer;
+  const btnRef = useRef();
+  const shuffledAnswersRef = useRef();
+  const [btnDisable, setBtnDisable] = useState(false);
 
-    onSelectAnswer(index);
+  const handleSelect = function (e, answer, i) {
+    const btnEl = e.target;
+    btnEl.classList.value = 'selected';
+    setBtnDisable(true);
+
+    setTimeout(() => {
+      if (answer === QUESTIONS[activeQuestionIndex].answers[0]) {
+        btnEl.classList.value = 'correct';
+      } else {
+        btnEl.classList.value = 'wrong';
+      }
+
+      setTimeout(() => {
+        btnEl.classList.value = '';
+        btnEl.blur();
+        onSelectAnswer(i, answer);
+        setBtnDisable(false);
+      }, 2000);
+    }, 1000);
   };
 
-  // useEffect(() => {
-  //   const timeout = setTimeout(setAnswerState(''), 2000);
-
-  //   return () => {
-  //     clearTimeout(timeout);
-  //   };
-  // }, []);
+  if (!shuffledAnswersRef.current) {
+    shuffledAnswersRef.current = [...QUESTIONS[activeQuestionIndex].answers];
+    shuffledAnswersRef.current.sort(() => Math.random() - 0.5);
+  }
 
   return (
     <>
       <ul id="answers">
-        {shuffledAnswers.map((answer, i) => {
-          const correctAnswer = QUESTIONS[activeQuestionIndex].answers[0];
-          const isSelected = QUESTIONS[activeQuestionIndex].answers[i];
-          let styleClass = '';
-
-          if (correctAnswer === answer && isSelected) {
-            styleClass = 'correct';
-          } else {
-            styleClass = 'wrong';
-          }
-
+        {shuffledAnswersRef.current.map((answer, i) => {
           return (
             <li key={i} className="answer">
-              {/* <button onClick={() => handleSelectAnswer(i)}>{answer}</button> */}
               <button
-                className={styleClass}
-                onClick={() => handleSelect(i, answer)}
+                ref={btnRef}
+                onClick={e => handleSelect(e, answer, i)}
+                disabled={btnDisable}
               >
                 {answer}
               </button>
